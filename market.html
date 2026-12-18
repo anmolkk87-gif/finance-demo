@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tiny market</title>
+</head>
+<body>
+  <h1>Tiny trading screen</h1>
+  <p>Price: <span id="price">100</span></p>
+  <button onclick="trade('buy')">Buy</button>
+  <button onclick="trade('sell')">Sell</button>
+  <p id="log">No trades yet.</p>
+  <script>
+    let price = 100;
+    function trade(side) {
+      if (side === "buy") {
+        price = price + 1;
+      } else {
+        price = price - 1;
+      }
+      document.getElementById("price").innerText = price;
+      document.getElementById("log").innerText = "Last trade: " + side + " at " + price;
+    }
+  </script>
+</body>
+</html>
